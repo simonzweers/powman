@@ -4,7 +4,7 @@ set(CMAKE_C_FLAGS "-Wall")
 project(powman VERSION 0.1.0)
 
 file(
-	GLOB SOURCES "src/*.c"
+        GLOB SOURCES "src/*.c"
 )
 
 add_executable(powman ${SOURCES})

@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "bootsel.h"
+#include "utils.h"
 
 
 void print_efivar(efivar_t *efivar) {

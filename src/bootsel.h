@@ -1,7 +1,6 @@
-#ifndef __BOOTSEL_H__
-#define __BOOTSEL_H__
+#ifndef BOOTSEL_H
+#define BOOTSEL_H
 
-#include "utils.h"
 #include <efivar/efivar.h>
 
 
@@ -34,4 +33,4 @@ extern void free_efivar(efivar_t *efivar);
 
 extern void free_boot_info(boot_info_t *boot_info);
 
-#endif /* ifdef __BOOTSEL_H__ */
+#endif /* BOOTSEL_H */

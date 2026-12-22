@@ -1,7 +1,5 @@
-#ifndef __UTILS_H__
-#define __UTILS_H__
-
-#include <string.h>
+#ifndef UTILS_H
+#define UTILS_H
 
 extern int starts_with(char *string, char *prefix);
 
