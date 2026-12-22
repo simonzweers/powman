@@ -14,6 +14,7 @@ int main(void) {
 
     boot_info_t bootinfo;
     get_boot_info(&bootinfo);
+    free_boot_info(&bootinfo);
 
     return EXIT_SUCCESS;
 }

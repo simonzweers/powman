@@ -30,4 +30,6 @@ extern int fill_boot_info(efivar_t *efivar_src, efivar_t *efivar_target);
 
 extern void free_efivar(efivar_t *efivar);
 
+extern void free_boot_info(boot_info_t *boot_info);
+
 #endif /* ifdef __BOOTSEL_H__ */
