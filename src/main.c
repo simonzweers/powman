@@ -1,17 +1,19 @@
-#include <stdio.h>
 #include <efivar/efivar.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "bootsel.h"
 
 int main(void) {
-	printf("Welcom to powman\n");
-	int efi_vars_supp =  efi_variables_supported();
-	printf("Efi vars supported: %b\n", efi_vars_supp);
-	if (!efi_vars_supp) return EXIT_FAILURE;
+    printf("Welcom to powman\n");
 
-	boot_info_t bootinfo;
-	get_boot_info(&bootinfo);
 
-	return EXIT_SUCCESS;
+    int efi_vars_supp = efi_variables_supported();
+    printf("Efi vars supported: %b\n", efi_vars_supp);
+    if (!efi_vars_supp) return EXIT_FAILURE;
+
+    boot_info_t bootinfo;
+    get_boot_info(&bootinfo);
+
+    return EXIT_SUCCESS;
 }
