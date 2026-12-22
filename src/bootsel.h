@@ -21,6 +21,8 @@ typedef struct {
 
 extern void print_efivar(efivar_t *efivar);
 
+extern void print_boot_info(boot_info_t *boot_info);
+
 /**
  * Initialize boot info struct and read all boot info
  */
