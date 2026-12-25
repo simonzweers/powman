@@ -18,6 +18,8 @@ typedef struct {
 
 } boot_info_t;
 
+constexpr int NUM_BOOT_VARS = 3;
+
 extern void print_efivar(efivar_t *efivar);
 
 extern void print_boot_info(boot_info_t *boot_info);

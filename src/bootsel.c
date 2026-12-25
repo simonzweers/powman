@@ -33,25 +33,26 @@ int get_boot_info(boot_info_t *boot_info) {
     int exists_next_var = efi_variables_supported();
     memset(boot_info, 0, sizeof(boot_info_t));
 
-    if ((exists_next_var =
-             efi_get_next_variable_name(&var.guid, &var.varname)) > 0) {
-        fill_boot_info(&var, &boot_info->boot_current);
+    // Find boot variables which are always present
+    efivar_t *fixed_vars[NUM_BOOT_VARS] = {
+        &boot_info->boot_current,
+        &boot_info->boot_option_support,
+        &boot_info->boot_order
+    };
+    int vars_found = 0;
+    while ((exists_next_var =
+                efi_get_next_variable_name(&var.guid, &var.varname)) > 0) {
+        if (!starts_with(var.varname, "Boot")) { continue; }
+        fill_boot_info(&var, fixed_vars[vars_found]);
+        vars_found++;
+        if (vars_found == NUM_BOOT_VARS) { break; }
     }
-    if ((exists_next_var =
-             efi_get_next_variable_name(&var.guid, &var.varname)) > 0) {
-        fill_boot_info(&var, &boot_info->boot_option_support);
-    }
-    if ((exists_next_var =
-             efi_get_next_variable_name(&var.guid, &var.varname)) > 0) {
-        fill_boot_info(&var, &boot_info->boot_order);
-    }
-    // Populate thing with boot entries
+
+    // Find and populate boot_into with boot entries
     while ((exists_next_var =
                 efi_get_next_variable_name(&var.guid, &var.varname)) > 0) {
 
-        if (!starts_with(var.varname, "Boot")) {
-            continue;
-        }
+        if (!starts_with(var.varname, "Boot")) { continue; }
         // Reallocate array
         boot_info->boot_options_n++;
         efivar_t *new_array = realloc(
@@ -81,6 +82,9 @@ int fill_boot_info(efivar_t *efivar_src, efivar_t *efivar_target) {
     efivar_target->varname = malloc(efi_name_len + 1);
     efivar_target->varname[efi_name_len] = 0;
     strcpy(efivar_target->varname, efivar_src->varname);
+
+    // TODO: actually read variable, read efibootmgr.c:117
+    // efi_get_variable() ???;
 
     return 0;
 }
