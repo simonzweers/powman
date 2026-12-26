@@ -11,7 +11,9 @@ int main() {
     printf("Efi vars supported: %b\n", efi_vars_supp);
     if (!efi_vars_supp) return EXIT_FAILURE;
 
-    boot_info_t bootinfo = {0}; // Needs to be initialized to 0 for realloc to work properly
+    // Needs to be initialized to 0 for realloc to work properly
+    boot_info_t bootinfo = {0};
+
     get_boot_info(&bootinfo);
     print_boot_info(&bootinfo);
     free_boot_info(&bootinfo);
