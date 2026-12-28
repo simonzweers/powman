@@ -19,9 +19,9 @@ void print_efivar(efivar_t *efivar) {
     for (uint32_t i = 0; i < efivar->data_size; i++) {
         uint8_t c = efivar->data[i];
         if (('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z')) {
-            printf("%c ", c);
+            printf(" %c ", c);
         } else {
-            printf("<0x%x> ", c);
+            printf("<0x%x>", c);
         }
     }
     printf("\n");
