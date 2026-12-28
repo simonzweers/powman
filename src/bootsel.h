@@ -22,14 +22,6 @@ typedef struct {
 
 } boot_info_t;
 
-// /**
-//  * Taken from efibootmgr source code, slightly edited
-//  */
-// typedef struct {
-//     char *name;
-//     efi_guid_t guid;
-// } var_entry_t;
-
 constexpr int NUM_BOOT_VARS = 3;
 
 extern void print_efivar(efivar_t *efivar);
