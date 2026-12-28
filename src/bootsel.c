@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -8,13 +9,22 @@
 
 void print_efivar(efivar_t *efivar) {
     printf(
-        "Name: %30s GUID: %x %x %x %x e[6]\n",
+        "Name: %20s GUID: %x %x %x %x e[6], DATA:",
         efivar->varname,
         efivar->guid->a,
         efivar->guid->b,
         efivar->guid->c,
         efivar->guid->d
     );
+    for (uint32_t i = 0; i < efivar->data_size; i++) {
+        uint8_t c = efivar->data[i];
+        if (('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z')) {
+            printf("%c ", c);
+        } else {
+            printf("<0x%x> ", c);
+        }
+    }
+    printf("\n");
 }
 
 void print_boot_info(boot_info_t *boot_info) {
@@ -86,12 +96,23 @@ int fill_boot_info(efivar_t *efivar_src, efivar_t *efivar_target) {
     // TODO: actually read variable, read efibootmgr.c:117
     // efi_get_variable() ???;
 
+    bool read_var_success;
+    read_var_success = efi_get_variable(
+        EFI_GLOBAL_GUID,
+        efivar_target->varname,
+        // efi_get_variable() allocs a pointer apparently, no need to copy one
+        &efivar_target->data,
+        &efivar_target->data_size,
+        &efivar_target->attributes
+    );
+
     return 0;
 }
 
 void free_efivar(efivar_t *efivar) {
     free(efivar->guid);
     free(efivar->varname);
+    free(efivar->data);
 }
 
 

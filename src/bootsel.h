@@ -5,8 +5,12 @@
 
 
 typedef struct {
-    efi_guid_t *guid;
     char *varname;
+    efi_guid_t *guid;
+    uint8_t *data;
+    size_t data_size;
+    uint32_t attributes;
+    uint16_t num;
 } efivar_t;
 
 typedef struct {
@@ -17,6 +21,14 @@ typedef struct {
     uint32_t boot_options_n;
 
 } boot_info_t;
+
+// /**
+//  * Taken from efibootmgr source code, slightly edited
+//  */
+// typedef struct {
+//     char *name;
+//     efi_guid_t guid;
+// } var_entry_t;
 
 constexpr int NUM_BOOT_VARS = 3;
 
