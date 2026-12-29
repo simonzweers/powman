@@ -54,3 +54,9 @@ Mkfile.old
 *.dwo
 build*/
 .idea/
+
+# Zig stuff
+.zig-cache/
+zig-out/
+zig-pkg/
+*.o

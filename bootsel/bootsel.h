@@ -23,7 +23,7 @@ typedef struct {
 
 } boot_info_t;
 
-constexpr int NUM_BOOT_VARS = 3;
+enum { NUM_BOOT_VARS = 3 };
 
 extern void print_efivar(efivar_t *efivar);
 
