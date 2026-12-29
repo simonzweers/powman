@@ -109,11 +109,9 @@ int fill_boot_info(efivar_t *efivar_src, efivar_t *efivar_target) {
     efivar_target->description = calloc(256, sizeof(uint8_t));
     int i = 0;
     while (d[i * 2] != 0) {
-        printf("%c ", d[i * 2]);
         efivar_target->description[i] = d[i * 2];
         i++;
     }
-    printf("\n");
     return 0;
 }
 

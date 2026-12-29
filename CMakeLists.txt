@@ -6,7 +6,7 @@ set(CMAKE_C_STANDARD 23)
 set(CMAKE_C_STANDARD_REQUIRED True)
 project(powman VERSION 0.1.0)
 
-file(GLOB SOURCES "src/*.c")
+file(GLOB SOURCES "bootsel/*.c")
 
 add_executable(powman ${SOURCES})
 target_link_libraries(powman efivar)
