@@ -2,7 +2,7 @@
 #define BOOTSEL_H
 
 #include <efivar/efivar.h>
-
+#include <stdint.h>
 
 typedef struct {
     char *varname;
@@ -10,7 +10,8 @@ typedef struct {
     uint8_t *data;
     size_t data_size;
     uint32_t attributes;
-    uint16_t num;
+    // More fields are present, but we only care about the description: https://uefi.org/specs/UEFI/2.10/03_Boot_Manager.html
+    uint8_t *description;
 } efivar_t;
 
 typedef struct {

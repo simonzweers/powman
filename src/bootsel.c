@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <wchar.h>
 
 #include "bootsel.h"
 #include "utils.h"
@@ -9,21 +10,14 @@
 
 void print_efivar(efivar_t *efivar) {
     printf(
-        "Name: %20s GUID: %x %x %x %x e[6], DATA:",
+        "Name: %20s GUID: %x %x %x %x e[6], ",
         efivar->varname,
         efivar->guid->a,
         efivar->guid->b,
         efivar->guid->c,
         efivar->guid->d
     );
-    for (uint32_t i = 0; i < efivar->data_size; i++) {
-        uint8_t c = efivar->data[i];
-        if (('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z')) {
-            printf(" %c ", c);
-        } else {
-            printf("<0x%x>", c);
-        }
-    }
+    printf("DESCRIPION: %s", efivar->description);
     printf("\n");
 }
 
@@ -106,6 +100,20 @@ int fill_boot_info(efivar_t *efivar_src, efivar_t *efivar_target) {
         &efivar_target->attributes
     );
 
+    // Get the description
+    uint8_t *d = efivar_target->data;
+    d += 4;// skip 4 bytes (uint32_t) of attributes
+    d += 2;// skip 2 bytes (uint16_t) of file path list length
+           //
+    // Allocate 256 bytes for description
+    efivar_target->description = calloc(256, sizeof(uint8_t));
+    int i = 0;
+    while (d[i * 2] != 0) {
+        printf("%c ", d[i * 2]);
+        efivar_target->description[i] = d[i * 2];
+        i++;
+    }
+    printf("\n");
     return 0;
 }
 
@@ -113,6 +121,7 @@ void free_efivar(efivar_t *efivar) {
     free(efivar->guid);
     free(efivar->varname);
     free(efivar->data);
+    free(efivar->description);
 }
 
 
